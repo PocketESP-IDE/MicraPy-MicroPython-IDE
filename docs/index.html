@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MicraPy — MicroPython IDE &amp; Hardware Studio for Android</title>
+  <meta name="description" content="MicraPy (com.amit.micrapy) — Write, simulate, flash, and plot MicroPython scripts on ESP32, Raspberry Pi Pico, and STM32 Pyboard from Android.">
+  <meta name="theme-color" content="#0A101C">
+  <style>
+    :root {
+      --bg: #070B14;
+      --card: #111827;
+      --border: #1E2D3D;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --emerald: #10B981;
+      --primary: #3B82F6;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--sans);
+      color: var(--text);
+      background:
+        radial-gradient(760px 380px at 18% 0%, rgba(16, 185, 129, 0.14), transparent 60%),
+        radial-gradient(700px 360px at 88% 10%, rgba(59, 130, 246, 0.14), transparent 60%),
+        var(--bg);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 720px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      border: 1px solid #1E293B;
+      background: #0A101C;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--emerald);
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 2px 0 0;
+      font-size: 28px;
+      letter-spacing: -0.02em;
+    }
+    p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .item {
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(10, 16, 28, 0.65);
+    }
+    .item strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+    .item span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      padding: 11px 18px;
+      border-radius: 10px;
+      background: var(--emerald);
+      color: #032316;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      padding: 11px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+    }
+    .btn-secondary:hover { border-color: var(--primary); }
+    .meta {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    @media (max-width: 560px) {
+      .grid { grid-template-columns: 1fr; }
+      .card { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="header">
+      <div class="logo" aria-hidden="true">
+        <svg width="42" height="42" viewBox="0 0 108 108" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="108" height="108" rx="22" fill="#0A101C"/>
+          <g transform="translate(18 18) scale(0.0703125)">
+            <path fill="#FFFFFF" d="M292,171 L732,171 Q752,171 766,185 L839,258 Q853,272 853,292 L853,732 Q853,752 839,766 L766,839 Q752,853 732,853 L292,853 Q272,853 258,839 L185,766 Q171,752 171,732 L171,292 Q171,272 185,258 L258,185 Q272,171 292,171 Z"/>
+            <path fill="#0A101C" d="M858,342 L486,512 L858,682 Z"/>
+            <path fill="#0A101C" d="M296,256 L504,256 Q518,256 527,266 L536,276 Q544,286 544,300 L544,326 Q544,340 536,350 L527,360 Q518,370 504,370 L296,370 Q282,370 273,360 L264,350 Q256,340 256,326 L256,300 Q256,286 264,276 L273,266 Q282,256 296,256 Z"/>
+            <path fill="#10B981" d="M317,288 L483,288 C497,288 508,299 508,313 C508,327 497,338 483,338 L317,338 C303,338 292,327 292,313 C292,299 303,288 317,288 Z"/>
+            <path fill="#10B981" d="M620,492 L733,492 L817,429 C836,415 858,443 839,457 L766,512 L839,567 C858,581 836,609 817,595 L733,532 L620,532 C609,532 600,523 600,512 C600,501 609,492 620,492 Z"/>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <div class="eyebrow">Android Hardware IDE</div>
+        <h1>MicraPy Studio</h1>
+      </div>
+    </div>
+    <p>
+      Write, debug, simulate, and flash MicroPython on ESP32, Raspberry Pi Pico (RP2040), ESP8266, and STM32 Pyboard directly from Android via USB-OTG, Bluetooth LE Nordic UART, or WebREPL.
+    </p>
+    <div class="grid">
+      <div class="item">
+        <strong>USB, BLE &amp; WebREPL</strong>
+        <span>Live serial terminal, REPL history, filesystem upload/download, and OTA flashing.</span>
+      </div>
+      <div class="item">
+        <strong>Hardware Simulator</strong>
+        <span>Interactive virtual RP2040 / ESP32 circuit canvas and 500p live signal plotter.</span>
+      </div>
+    </div>
+    <div class="actions">
+      <a class="btn-primary" href="./privacy/">Read Privacy Policy</a>
+      <a class="btn-secondary" href="https://github.com/PocketESP-IDE/MicraPy-MicroPython-IDE" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+      <a class="btn-secondary" href="mailto:maker@pocketesp.com">Contact Support</a>
+    </div>
+    <div class="meta">
+      <span>Package: com.amit.micrapy</span>
+      <span><a href="./app-ads.txt" style="color:inherit;">app-ads.txt</a></span>
+    </div>
+  </main>
+</body>
+</html>

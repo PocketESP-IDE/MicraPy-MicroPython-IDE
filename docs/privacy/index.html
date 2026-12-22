@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy &amp; Data Safety — MicraPy</title>
+  <meta name="description" content="Official Privacy Policy and Google Play Data Safety disclosures for MicraPy (com.amit.micrapy) — MicroPython IDE &amp; Hardware Studio for Android.">
+  <meta name="theme-color" content="#0A101C">
+  <style>
+    :root {
+      --bg: #070B14;
+      --bg-elevated: #0A101C;
+      --surface: #111827;
+      --card: #161F30;
+      --border: #1E2D3D;
+      --text: #F8FAFC;
+      --text-muted: #94A3B8;
+      --primary: #3B82F6;
+      --primary-soft: rgba(59, 130, 246, 0.14);
+      --emerald: #10B981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    }
+
+    html[data-theme="light"] {
+      --bg: #F8FAFC;
+      --bg-elevated: #FFFFFF;
+      --surface: #FFFFFF;
+      --card: #FFFFFF;
+      --border: #CBD5E1;
+      --text: #0F172A;
+      --text-muted: #475569;
+      --primary: #1D4ED8;
+      --primary-soft: rgba(29, 78, 216, 0.10);
+      --emerald: #047857;
+      --emerald-soft: rgba(4, 120, 87, 0.10);
+      --amber: #B45309;
+      --amber-soft: rgba(180, 83, 9, 0.10);
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; min-width: 0; }
+
+    html { scroll-behavior: smooth; overflow-x: clip; }
+
+    body {
+      margin: 0;
+      overflow-x: clip;
+      font-family: var(--sans);
+      background:
+        radial-gradient(900px 420px at 15% -5%, rgba(16, 185, 129, 0.12), transparent 60%),
+        radial-gradient(800px 380px at 85% 0%, rgba(59, 130, 246, 0.12), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg-elevated) 84%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .brand:hover { text-decoration: none; }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid #1E293B;
+      background: #0A101C;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-sub {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--emerald);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      display: block;
+      line-height: 1.1;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: var(--sans);
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .btn:hover {
+      border-color: var(--primary);
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 20px 72px;
+    }
+
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, var(--emerald-soft), transparent 45%, var(--primary-soft));
+      pointer-events: none;
+    }
+
+    .hero-content { position: relative; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      border: 1px solid color-mix(in srgb, var(--emerald) 35%, transparent);
+    }
+
+    .hero h1 {
+      margin: 14px 0 10px;
+      font-size: clamp(26px, 4vw, 36px);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 720px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .meta-strip {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .glance-grid {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .glance-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .glance-tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .glance-card h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+
+    .glance-card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .layout {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .toc {
+      position: sticky;
+      top: 78px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .toc-title {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+    }
+
+    .toc nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .toc a {
+      display: block;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-left: 2px solid transparent;
+    }
+    .toc a:hover, .toc a.active {
+      color: var(--text);
+      background: var(--primary-soft);
+      border-left-color: var(--primary);
+      text-decoration: none;
+    }
+
+    .sections {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    section.policy-card {
+      min-width: 0;
+      max-width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      scroll-margin-top: 84px;
+    }
+
+    section.policy-card h2 {
+      margin: 0 0 12px;
+      font-size: 19px;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sec-num {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    section.policy-card p, section.policy-card li {
+      color: var(--text-muted);
+      font-size: 14.5px;
+    }
+
+    section.policy-card p { margin: 0 0 12px; }
+    section.policy-card p:last-child { margin-bottom: 0; }
+
+    section.policy-card ul {
+      margin: 8px 0 12px;
+      padding-left: 20px;
+    }
+    section.policy-card li { margin-bottom: 6px; }
+    section.policy-card strong { color: var(--text); }
+
+    .callout {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid color-mix(in srgb, var(--amber) 35%, transparent);
+      background: var(--amber-soft);
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text);
+      background: color-mix(in srgb, var(--surface) 75%, var(--primary-soft));
+    }
+
+    tr:last-child td { border-bottom: none; }
+    td { color: var(--text-muted); }
+
+    .pill-yes {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+
+    .footer {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 960px) {
+      .glance-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .layout { grid-template-columns: minmax(0, 1fr); }
+      .toc { position: static; width: 100%; }
+      .toc nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+      .toc a {
+        border-left: none;
+        border: 1px solid var(--border);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .topbar-inner { padding: 10px 14px; gap: 8px; }
+      .brand { gap: 8px; font-size: 14px; }
+      .overview-link { display: none; }
+      .btn { padding: 6px 10px; font-size: 12px; white-space: nowrap; }
+      .glance-grid { grid-template-columns: minmax(0, 1fr); }
+      .wrap { padding: 20px 14px 56px; }
+      .hero, section.policy-card { padding: 18px; }
+      .meta-strip { flex-direction: column; gap: 6px; }
+      .table-wrap table { min-width: 520px; }
+    }
+
+    @media print {
+      .topbar-actions, .toc { display: none; }
+      body { background: #fff; color: #000; }
+      .layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 108 108" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="108" height="108" rx="22" fill="#0A101C"/>
+            <g transform="translate(18 18) scale(0.0703125)">
+              <path fill="#FFFFFF" d="M292,171 L732,171 Q752,171 766,185 L839,258 Q853,272 853,292 L853,732 Q853,752 839,766 L766,839 Q752,853 732,853 L292,853 Q272,853 258,839 L185,766 Q171,752 171,732 L171,292 Q171,272 185,258 L258,185 Q272,171 292,171 Z"/>
+              <path fill="#0A101C" d="M858,342 L486,512 L858,682 Z"/>
+              <path fill="#0A101C" d="M296,256 L504,256 Q518,256 527,266 L536,276 Q544,286 544,300 L544,326 Q544,340 536,350 L527,360 Q518,370 504,370 L296,370 Q282,370 273,360 L264,350 Q256,340 256,326 L256,300 Q256,286 264,276 L273,266 Q282,256 296,256 Z"/>
+              <path fill="#10B981" d="M317,288 L483,288 C497,288 508,299 508,313 C508,327 497,338 483,338 L317,338 C303,338 292,327 292,313 C292,299 303,288 317,288 Z"/>
+              <path fill="#10B981" d="M620,492 L733,492 L817,429 C836,415 858,443 839,457 L766,512 L839,567 C858,581 836,609 817,595 L733,532 L620,532 C609,532 600,523 600,512 C600,501 609,492 620,492 Z"/>
+            </g>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-sub">MicraPy IDE</span>
+          Privacy &amp; Data Safety
+        </span>
+      </a>
+      <div class="topbar-actions">
+        <a class="btn overview-link" href="../">Overview</a>
+        <button class="btn" id="themeToggle" type="button" aria-label="Toggle color theme">Light Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">Google Play Verified Disclosure</span>
+        <h1>MicraPy Privacy Policy</h1>
+        <p>
+          MicraPy is an on-device MicroPython IDE, Virtual Hardware Simulator, and serial workbench for Android.
+          We do not run user accounts, tracking servers, or remote telemetry backends. This page explains clearly
+          what stays locally on your phone and how Google AdMob, Google Play Billing, hardware permissions, and optional developer integrations work.
+        </p>
+        <div class="meta-strip">
+          <span class="meta-chip"><strong>App Package:</strong> <code>com.amit.micrapy</code></span>
+          <span class="meta-chip"><strong>Effective Date:</strong> December 22, 2026</span>
+          <span class="meta-chip"><strong>Contact:</strong> <a href="mailto:maker@pocketesp.com">maker@pocketesp.com</a></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="glance-grid" aria-label="Privacy at a glance">
+      <article class="glance-card">
+        <span class="glance-tag">ON-DEVICE FIRST</span>
+        <h3>No Account or Cloud Sync</h3>
+        <p>Your Python code, REPL logs, circuit designs, and preferences are stored only in local app storage.</p>
+      </article>
+      <article class="glance-card">
+        <span class="glance-tag">KEYSTORE ENCRYPTED</span>
+        <h3>Protected API Tokens</h3>
+        <p>Optional GitHub PAT &amp; Gemini keys are encrypted via Android Keystore and excluded from cloud backups.</p>
+      </article>
+      <article class="glance-card">
+        <span class="glance-tag">HARDWARE SCOPED</span>
+        <h3>USB &amp; BLE Never Track GPS</h3>
+        <p>Bluetooth scanning uses <code>neverForLocation</code> solely to find ESP32/RP2040 Nordic UART boards.</p>
+      </article>
+      <article class="glance-card">
+        <span class="glance-tag">TRANSPARENT ADS</span>
+        <h3>AdMob + UMP + Pro Ad-Free</h3>
+        <p>Free tier shows consented AdMob ads; <strong>MicraPy Pro</strong> removes every ad permanently via Play Billing.</p>
+      </article>
+    </section>
+
+    <div class="layout">
+      <aside class="toc" aria-label="Policy sections">
+        <p class="toc-title">On This Page</p>
+        <nav>
+          <a href="#local-data">1. Local App Storage</a>
+          <a href="#hardware">2. USB, BLE &amp; Wi-Fi</a>
+          <a href="#optional-services">3. Optional Cloud Tools</a>
+          <a href="#advertising">4. AdMob &amp; Consent</a>
+          <a href="#billing">5. Play Store Purchases</a>
+          <a href="#data-safety">6. Play Data Safety Table</a>
+          <a href="#retention">7. Deletion &amp; Controls</a>
+          <a href="#children">8. Children's Privacy</a>
+          <a href="#contact">9. Updates &amp; Contact</a>
+        </nav>
+      </aside>
+
+      <div class="sections">
+        <section id="local-data" class="policy-card">
+          <h2><span class="sec-num">01</span> Information Stored Locally on Your Device</h2>
+          <p>
+            MicraPy operates without a developer-hosted user database or login system. The following data stays strictly on your Android device inside private application storage (Room SQLite &amp; Jetpack DataStore):
+          </p>
+          <ul>
+            <li><strong>Projects &amp; Source Code:</strong> MicroPython scripts, local folder trees, and saved Virtual Hardware Simulator circuits.</li>
+            <li><strong>Editor &amp; Studio Settings:</strong> Active theme selection, font size, baud rate defaults, and temporary Rewarded Pass expiration timestamps.</li>
+            <li><strong>Encrypted Personal Tokens (Optional):</strong> If you choose to save a GitHub Personal Access Token or a Google Gemini API key, MicraPy encrypts it locally with the Android Keystore and marks credential storage excluded from Android Auto Backup.</li>
+          </ul>
+        </section>
+
+        <section id="hardware" class="policy-card">
+          <h2><span class="sec-num">02</span> Hardware Connectivity (USB-OTG, Bluetooth LE &amp; WebREPL)</h2>
+          <p>MicraPy communicates directly with embedded boards (such as ESP32, ESP8266, Raspberry Pi Pico / RP2040, and STM32 Pyboard) using local device interfaces:</p>
+          <ul>
+            <li><strong>USB Host / OTG:</strong> Reads and writes serial streams exclusively with USB serial adapters you plug in and explicitly authorize via Android's USB permission prompt.</li>
+            <li><strong>Bluetooth Low Energy (BLE Nordic UART):</strong> Uses <code>BLUETOOTH_CONNECT</code> and <code>BLUETOOTH_SCAN</code> (with <code>neverForLocation</code> declared on Android 12+). On Android 11 and older (<code>API &lt;= 30</code>), Android requires runtime location permission (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>) solely so the OS allows BLE device scanning. MicraPy never reads, logs, stores, or transmits your GPS coordinates.</li>
+            <li><strong>Local Wi-Fi WebREPL:</strong> Connects strictly to local private-network IP addresses or <code>.local</code> hostnames over WebSocket.</li>
+          </ul>
+          <div class="callout">
+            <strong>Security note:</strong> Standard MicroPython WebREPL communicates over unencrypted WebSockets (<code>ws://</code>) on your local network. Only connect over trusted private Wi-Fi networks or board access points.
+          </div>
+        </section>
+
+        <section id="optional-services" class="policy-card">
+          <h2><span class="sec-num">03</span> Optional User-Initiated Third-Party Tools</h2>
+          <p>MicraPy only initiates external developer network connections when you explicitly trigger them inside a feature:</p>
+          <ul>
+            <li><strong>GitHub Gist Export:</strong> Sends only the script you choose to upload directly to GitHub API using your own GitHub token (<a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub Privacy Statement</a>).</li>
+            <li><strong>PyBot AI Cloud (Optional):</strong> Only sends prompts and code/traceback snippets you explicitly submit to the Google Gemini API using your own API key (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>).</li>
+            <li><strong>MicroPython Registry &amp; Firmware Mirrors:</strong> Fetches public package metadata or firmware binaries you select from <code>micropython.org</code> / GitHub releases.</li>
+          </ul>
+        </section>
+
+        <section id="advertising" class="policy-card">
+          <h2><span class="sec-num">04</span> Advertising &amp; Google User Messaging Platform (AdMob)</h2>
+          <p>
+            To keep MicraPy's core IDE, simulator, and learning academy free for students and makers, ad-supported builds integrate the <strong>Google Mobile Ads SDK (AdMob)</strong> together with Google's <strong>User Messaging Platform (UMP)</strong> for EEA/UK GDPR and US state privacy consent.
+          </p>
+          <p>When ads load on the free tier, Google LLC and its certified ad-tech partners may automatically receive standard SDK signals required to serve, frequency-cap, measure, and protect against invalid traffic:</p>
+          <ul>
+            <li><strong>Device Identifiers:</strong> Android Advertising ID (AAID) or App Set ID (respecting user opt-outs &amp; UMP consent).</li>
+            <li><strong>Approximate Location:</strong> General region derived from IP address for regional ad relevance and currency/language matching (never precise GPS).</li>
+            <li><strong>Ad Interaction &amp; Diagnostics:</strong> Ad impressions, clicks, rewarded completion callbacks, and SDK crash/latency diagnostics.</li>
+          </ul>
+          <p>
+            Review how Google uses data from apps using AdMob at <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">Google Partner Sites Policy</a>. You can update consent anytime from <strong>Settings / About &rarr; Privacy Options</strong> inside MicraPy, or reset/delete your Advertising ID in <strong>Android Settings &rarr; Privacy &rarr; Ads</strong>.
+          </p>
+          <p>
+            Upgrading to any paid <strong>MicraPy Pro</strong> plan disables all ad units across the entire app, or watching a 3-video Rewarded streak grants a temporary 1-hour Zero-Ad Break.
+          </p>
+        </section>
+
+        <section id="billing" class="policy-card">
+          <h2><span class="sec-num">05</span> In-App Purchases &amp; Subscriptions (Google Play Billing)</h2>
+          <p>
+            Paid upgrades (<strong>Annual Pro</strong> <code>micrapy_pro_yearly</code>, <strong>Monthly Pro</strong> <code>micrapy_pro_monthly</code>, and <strong>Lifetime Pro</strong> <code>micrapy_pro_lifetime</code>) are processed solely through <strong>Google Play Billing</strong>. MicraPy never collects or sees your credit card, UPI, bank, or billing address details — Google Play provides only purchase status and entitlement tokens so the app can unlock or restore Pro access across your Android devices.
+          </p>
+        </section>
+
+        <section id="data-safety" class="policy-card">
+          <h2><span class="sec-num">06</span> Google Play Data Safety Summary</h2>
+          <p>This summary aligns with Google Play Console's Data Safety declarations for <code>com.amit.micrapy</code>:</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Data Category</th>
+                  <th>Source SDK</th>
+                  <th>Purpose</th>
+                  <th>Encrypted in Transit</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Device or other IDs</strong><br><small>Advertising ID / App Set ID</small></td>
+                  <td>Google Mobile Ads (AdMob)</td>
+                  <td>Advertising, analytics, fraud prevention</td>
+                  <td><span class="pill-yes">YES (TLS)</span></td>
+                </tr>
+                <tr>
+                  <td><strong>App interactions &amp; Diagnostics</strong><br><small>Ad views, taps, SDK crash metrics</small></td>
+                  <td>Google Mobile Ads (AdMob)</td>
+                  <td>Ad measurement, stability, anti-fraud</td>
+                  <td><span class="pill-yes">YES (TLS)</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Approximate location</strong><br><small>IP-based country/region only</small></td>
+                  <td>Google Mobile Ads (AdMob)</td>
+                  <td>Advertising compliance &amp; relevance</td>
+                  <td><span class="pill-yes">YES (TLS)</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Purchase history</strong><br><small>MicraPy Pro entitlement state</small></td>
+                  <td>Google Play Billing</td>
+                  <td>App functionality &amp; Restore Purchases</td>
+                  <td><span class="pill-yes">YES (TLS)</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="retention" class="policy-card">
+          <h2><span class="sec-num">07</span> Data Retention &amp; How to Delete Your Data</h2>
+          <p>Because MicraPy maintains no developer backend or user accounts, you hold direct control over all stored data:</p>
+          <ul>
+            <li><strong>Erase all local code, projects &amp; tokens:</strong> Clear app data in <em>Android Settings &rarr; Apps &rarr; MicraPy &rarr; Storage</em>, clear API keys inside Settings, or uninstall the app.</li>
+            <li><strong>Control ad personalization:</strong> Reopen <em>Privacy Options</em> inside MicraPy (where required by UMP) or choose <em>Delete Advertising ID</em> under <em>Android Settings &rarr; Privacy &rarr; Ads</em>.</li>
+            <li><strong>Manage or cancel Pro subscriptions:</strong> Visit <a href="https://play.google.com/store/account/subscriptions" target="_blank" rel="noopener noreferrer">Google Play Subscriptions</a> anytime.</li>
+          </ul>
+        </section>
+
+        <section id="children" class="policy-card">
+          <h2><span class="sec-num">08</span> Children's Privacy</h2>
+          <p>
+            MicraPy is a general-audience software development and electronics engineering tool intended for users aged <strong>13 and older</strong> (or the minimum digital consent age in your jurisdiction). We do not knowingly collect personal information from children under 13. If you believe a child provided personal information through an optional third-party service, please contact us so we can guide deletion immediately.
+          </p>
+        </section>
+
+        <section id="contact" class="policy-card">
+          <h2><span class="sec-num">09</span> Policy Changes &amp; Contact</h2>
+          <p>
+            We may update this Privacy Policy whenever new features, SDK updates, or regulatory changes apply. The updated effective date will always appear at the top of this page.
+          </p>
+          <p>
+            Questions or privacy requests? Email the developer directly at <a href="mailto:maker@pocketesp.com"><strong>maker@pocketesp.com</strong></a> or open an issue on <a href="https://github.com/PocketESP-IDE/MicraPy-MicroPython-IDE/issues" target="_blank" rel="noopener noreferrer">GitHub</a>.
+          </p>
+        </section>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <span>MicraPy IDE &amp; Hardware Studio &bull; <code>com.amit.micrapy</code></span>
+      <span><a href="../">Back to MicraPy Overview</a> &bull; <a href="https://github.com/PocketESP-IDE/MicraPy-MicroPython-IDE" target="_blank" rel="noopener noreferrer">GitHub</a> &bull; <a href="../app-ads.txt">app-ads.txt</a></span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById("themeToggle");
+      var saved = null;
+      try { saved = localStorage.getItem("micrapy_docs_theme"); } catch (e) {}
+      if (saved === "light" || saved === "dark") {
+        root.setAttribute("data-theme", saved);
+      } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
+        root.setAttribute("data-theme", "light");
+      }
+
+      function syncLabel() {
+        btn.textContent = root.getAttribute("data-theme") === "light" ? "Dark Mode" : "Light Mode";
+      }
+      syncLabel();
+
+      btn.addEventListener("click", function () {
+        var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem("micrapy_docs_theme", next); } catch (e) {}
+        syncLabel();
+      });
+
+      var links = Array.prototype.slice.call(document.querySelectorAll(".toc a"));
+      var targets = links.map(function (a) { return document.querySelector(a.getAttribute("href")); }).filter(Boolean);
+      if ("IntersectionObserver" in window && targets.length) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              links.forEach(function (l) { l.classList.remove("active"); });
+              var active = document.querySelector('.toc a[href="#' + entry.target.id + '"]');
+              if (active) active.classList.add("active");
+            }
+          });
+        }, { rootMargin: "-20% 0px -65% 0px" });
+        targets.forEach(function (sec) { observer.observe(sec); });
+      }
+    })();
+  </script>
+</body>
+</html>
